@@ -5,12 +5,12 @@
 #      the code compiles, with no Firebase config and no secrets required.
 #      The google-services plugin is set to WARN when google-services.json
 #      is missing.
-#   2. build-release — runs ONLY when BOTH are present:
-#      app/google-services.json (Firebase Android config for package
-#      com.smartattendance.app) AND the KEYSTORE_BASE64 secret.
-#      This is a separate job because the `secrets` context is NOT allowed
-#      in step-level `if` conditions — using it there makes GitHub reject
-#      the whole workflow at startup (no jobs run). Job-level `if` allows it.
+#   2. build-release — runs after build-debug, but its build steps only run
+#      when BOTH are present: app/google-services.json AND the KEYSTORE_BASE64
+#      secret. The gate is a check step writing has_config to $GITHUB_OUTPUT,
+#      because NEITHER `secrets` (step-level `if`) NOR `hashFiles`
+#      (job-level `if`) is allowed in `if` conditions — using either makes
+#      GitHub reject the whole workflow at startup (no jobs run).
 #
 # Required repository secrets (Settings > Secrets and variables > Actions):
 #   KEYSTORE_BASE64  - base64 of the release keystore (alias "upload")
@@ -80,12 +80,31 @@ jobs:
     name: Build signed Release APK + AAB
     runs-on: ubuntu-latest
     needs: build-debug
-    if: ${{ secrets.KEYSTORE_BASE64 != '' && hashFiles('app/google-services.json') != '' }}
     steps:
       - name: Check out code
         uses: actions/checkout@v4
 
+      # Gate: release build steps only run when the keystore secret AND the
+      # Firebase config file are both present. (Checked in shell, not in
+      # `if`, because `secrets` and `hashFiles` are both banned from the
+      # `if` positions that would gate a whole job.)
+      - name: Check release prerequisites
+        id: check
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "has_config=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Release skipped: KEYSTORE_BASE64 secret is not set. Add it in Settings > Secrets and variables > Actions, then push again."
+          elif [ ! -f app/google-services.json ]; then
+            echo "has_config=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Release skipped: app/google-services.json is missing. Add the Firebase Android config for package com.smartattendance.app, then push again."
+          else
+            echo "has_config=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up JDK 17 (AGP 9.1.1 requirement)
+        if: steps.check.outputs.has_config == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -94,6 +113,7 @@ jobs:
       # No setup-android action: v3 fails on the obsolete 'tools' package.
       # The runner's preinstalled cmdline-tools + sdkmanager is enough.
       - name: Install required SDK packages (API 36, Build Tools 36.0.0)
+        if: steps.check.outputs.has_config == 'true'
         run: |
           SDKMANAGER=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
           echo "Using $SDKMANAGER"
@@ -101,12 +121,14 @@ jobs:
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Set up Gradle 9.3.1 (matches gradle-wrapper.properties)
+        if: steps.check.outputs.has_config == 'true'
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: 9.3.1
           cache-provider: basic
 
       - name: Restore release keystore from secrets
+        if: steps.check.outputs.has_config == 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
@@ -114,6 +136,7 @@ jobs:
           ls -l "$GITHUB_WORKSPACE/my-upload-key.jks"
 
       - name: Build signed Release APK + AAB
+        if: steps.check.outputs.has_config == 'true'
         env:
           KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
@@ -121,6 +144,7 @@ jobs:
         run: gradle :app:assembleRelease :app:bundleRelease --no-daemon
 
       - name: Verify release signature (and that it is not debuggable)
+        if: steps.check.outputs.has_config == 'true'
         run: |
           APK=app/build/outputs/apk/release/app-release.apk
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK"
@@ -131,6 +155,7 @@ jobs:
           echo "Release APK verified: signed, not debuggable."
 
       - name: Upload Release APK + AAB artifacts
+        if: steps.check.outputs.has_config == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: smart-attendance-release
