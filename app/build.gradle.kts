@@ -58,8 +58,12 @@ android {
     targetCompatibility = JavaVersion.VERSION_17
   }
 
-  kotlinOptions {
-    jvmTarget = "17"
+  // `kotlinOptions` was removed in Kotlin 2.x — the replacement is
+  // kotlin.compilerOptions (AGP 9 / Kotlin 2.x).
+  kotlin {
+    compilerOptions {
+      jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
   }
 
   buildFeatures {
