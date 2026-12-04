@@ -351,6 +351,26 @@ fun EmployeeForm(
             androidx.compose.material3.Checkbox(checked = isAdmin, onCheckedChange = { isAdmin = it })
             Text(stringResource(R.string.admin))
         }
+        Spacer(Modifier.height(8.dp))
+        if (employee == null) {
+            // No account exists yet — the face can only be enrolled once
+            // the staff member has a uid, i.e. by editing them afterwards.
+            Text(
+                stringResource(R.string.face_enroll_after_save),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        } else {
+            // Face enrollment for auto face-scan: front-camera selfie ->
+            // on-device template -> saved on the employee record. No photo
+            // is uploaded anywhere.
+            FaceEnrollBox(
+                enrolled = employee.faceVector.isNotEmpty(),
+                onSaveVector = { vector, done ->
+                    adminVm.saveFaceVector(employee, vector, done)
+                }
+            )
+        }
         error?.let {
             Text(it, color = MaterialTheme.colorScheme.error)
             Spacer(Modifier.height(8.dp))

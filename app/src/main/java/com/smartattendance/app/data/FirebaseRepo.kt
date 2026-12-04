@@ -193,6 +193,14 @@ class FirebaseRepo(context: Context) {
             .collection("employees").document(employee.uid).set(employee).await()
     }
 
+    /** Save only the face template for one employee (single-field update).
+     *  The rules let an employee update their OWN faceVector this way, so
+     *  self-enrollment from the Profile screen works without admin help. */
+    suspend fun saveFaceVector(orgId: String, uid: String, vector: List<Float>) {
+        db.collection("organizations").document(orgId)
+            .collection("employees").document(uid).update("faceVector", vector).await()
+    }
+
     // ---------- Settings / shifts / roster ----------
 
     suspend fun loadSettings(orgId: String): OrgSettings? =

@@ -82,6 +82,23 @@ fun ProfileScreen(
             LabelValue(stringResource(R.string.sick), stringResource(R.string.days_left, "${employee.sickLeaveBalance}"))
             LabelValue(stringResource(R.string.casual), stringResource(R.string.days_left, "${employee.casualLeaveBalance}"))
         }
+        SectionCard(title = stringResource(R.string.face_title)) {
+            // Self-enrollment for auto face-scan: one front-camera selfie,
+            // the numeric template is saved on your own record. Only the
+            // template is stored — never the photo.
+            FaceEnrollBox(
+                enrolled = employee.faceVector.isNotEmpty(),
+                onSaveVector = { vector, done ->
+                    kotlinx.coroutines.MainScope().launch {
+                        val ok = runCatching {
+                            repo.saveFaceVector(profile.orgId, profile.uid, vector)
+                        }.isSuccess
+                        if (ok) session.refresh()
+                        done(ok)
+                    }
+                }
+            )
+        }
         SectionCard(title = stringResource(R.string.language)) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 androidx.compose.material3.OutlinedButton(

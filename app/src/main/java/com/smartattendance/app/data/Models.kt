@@ -52,6 +52,11 @@ data class Employee(
     /** Clearly-marked demo staff (seed data for testing); admin can delete. */
     val isDemo: Boolean = false,
     val photoUrl: String = "",
+    /** On-device face template (normalised landmark distances) for auto
+     *  face-scan and the manual punch face check. Just numbers — stored in
+     *  Firestore like any other field, no photo upload needed. Empty until
+     *  the employee (or an admin) enrolls a face photo. */
+    val faceVector: List<Float> = emptyList(),
     val annualLeaveBalance: Int = 14,
     val sickLeaveBalance: Int = 10,
     val casualLeaveBalance: Int = 10,

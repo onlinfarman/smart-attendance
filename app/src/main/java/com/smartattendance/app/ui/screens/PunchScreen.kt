@@ -2,8 +2,6 @@ package com.smartattendance.app.ui.screens
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
@@ -44,6 +42,7 @@ import com.smartattendance.app.data.PunchType
 import com.smartattendance.app.data.Shift
 import com.smartattendance.app.data.UserProfile
 import com.smartattendance.app.domain.FaceCheckResult
+import com.smartattendance.app.domain.FaceMatcher
 import com.smartattendance.app.domain.formatDistance
 import com.smartattendance.app.ui.PunchUiState
 import com.smartattendance.app.ui.PunchViewModel
@@ -55,7 +54,6 @@ import com.smartattendance.app.ui.theme.OrangePrimary
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.net.URL
 
 /**
  * Punch flow: permissions -> GPS + geofence -> front-camera selfie ->
@@ -76,10 +74,10 @@ fun PunchScreen(
     val context = LocalContext.current
     val state by punchVm.state.collectAsState()
 
-    // Enrolled profile photo, for the on-device face comparison.
-    var enrolledBitmap by remember { mutableStateOf<Bitmap?>(null) }
-    LaunchedEffect(employee.photoUrl) {
-        enrolledBitmap = loadEnrolledPhoto(employee.photoUrl)
+    // Enrolled face template, for the on-device face comparison.
+    // Computed once from the stored vector (no photo download).
+    val enrolledVector = remember(employee.faceVector) {
+        FaceMatcher.toFloatArray(employee.faceVector).takeIf { it.isNotEmpty() }
     }
 
     var permissionsGranted by remember {
@@ -177,7 +175,7 @@ fun PunchScreen(
                                 lng = s.lng,
                                 distance = s.distanceFromOfficeM,
                                 inside = s.inside,
-                                enrolledPhotoBitmap = enrolledBitmap
+                                enrolledVector = enrolledVector
                             )
                         }
                     )
@@ -266,9 +264,10 @@ private fun FaceResultView(face: FaceCheckResult) {
     }
 }
 
-/** CameraX front-camera preview + capture button. */
+/** CameraX front-camera preview + capture button. Shared with face
+ *  enrollment ([FaceEnrollBox]): same camera stack, same capture pattern. */
 @Composable
-private fun SelfieCapture(onCaptured: (File) -> Unit) {
+fun SelfieCapture(onCaptured: (File) -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val previewView = remember { PreviewView(context) }
@@ -324,12 +323,4 @@ private fun SelfieCapture(onCaptured: (File) -> Unit) {
             )
         }
     )
-}
-
-/** Load the enrolled profile photo as a Bitmap for the on-device face check. */
-suspend fun loadEnrolledPhoto(photoUrl: String): Bitmap? = withContext(Dispatchers.IO) {
-    if (photoUrl.isBlank()) return@withContext null
-    runCatching {
-        URL(photoUrl).openStream().use { BitmapFactory.decodeStream(it) }
-    }.getOrNull()
 }

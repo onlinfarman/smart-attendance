@@ -84,7 +84,7 @@
     <string name="outside_geofence">You are outside the office area (%1$s away). Punch is not allowed here.</string>
     <string name="inside_geofence">Inside office area (%1$s from office)</string>
     <string name="no_face_detected">No face detected in the photo. Please retake the selfie.</string>
-    <string name="face_not_matched">Face does not match your profile photo. The punch is saved with photo proof for admin review.</string>
+    <string name="face_not_matched">Face does not match your enrolled face. The punch is saved with photo proof for admin review.</string>
     <string name="face_matched">Face verified</string>
     <string name="punch_saved">Punch saved at %1$s</string>
     <string name="punch_saved_offline">Saved offline — will sync when you are online</string>
@@ -99,7 +99,7 @@
     <string name="auto_scan">Auto Face Scan</string>
     <string name="auto_scan_hint">Stand in front of the camera — your attendance is marked automatically.</string>
     <string name="auto_scan_scanning">Scanning… look at the camera</string>
-    <string name="auto_scan_loading_staff">Loading staff photos…</string>
+    <string name="auto_scan_loading_staff">Loading enrolled faces…</string>
     <string name="auto_scan_stop">Stop scanning</string>
     <string name="auto_scan_marked_in">%1$s • Entry marked at %2$s</string>
     <string name="auto_scan_marked_out">%1$s • Exit marked at %2$s</string>
@@ -108,6 +108,18 @@
     <string name="auto_scan_not_recognized">Face not recognized — please use manual check-in</string>
     <string name="auto_scan_unknown_title">Unrecognized face at auto-scan</string>
     <string name="auto_scan_unknown_body">An unrecognized face was seen at the auto-scan kiosk at %1$s.</string>
+
+    <!-- Face enrollment (auto face-scan) -->
+    <string name="face_title">Face photo</string>
+    <string name="face_set_photo">Set face photo</string>
+    <string name="face_enrolled">Face photo saved — auto face-scan will recognize you.</string>
+    <string name="face_not_enrolled">Face photo not set — auto face-scan cannot recognize you yet.</string>
+    <string name="face_enroll_hint">Look straight at the camera in good light — one clear front photo.</string>
+    <string name="face_no_face">No face found in the photo. Please try again.</string>
+    <string name="face_enroll_failed">Could not save the face photo. Please try again.</string>
+    <string name="face_enroll_saving">Saving face photo…</string>
+    <string name="face_enroll_after_save">After saving, edit this staff member to set their face photo for auto face-scan.</string>
+    <string name="face_camera_needed">Camera permission is needed to set the face photo.</string>
 
     <!-- Shifts -->
     <string name="morning_shift">Morning Shift</string>

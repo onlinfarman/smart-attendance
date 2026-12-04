@@ -1,7 +1,6 @@
 package com.smartattendance.app.ui
 
 import android.content.Context
-import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -290,7 +289,8 @@ class PunchViewModel(
         }
     }
 
-    /** Run the on-device face check on the captured selfie. */
+    /** Run the on-device face check on the captured selfie, against the
+     *  stored enrolled face template (null = no face enrolled yet). */
     fun onSelfieCaptured(
         context: Context,
         file: File,
@@ -298,12 +298,12 @@ class PunchViewModel(
         lng: Double,
         distance: Double,
         inside: Boolean,
-        enrolledPhotoBitmap: Bitmap?
+        enrolledVector: FloatArray?
     ) {
         viewModelScope.launch {
             val bitmap = BitmapFactory.decodeFile(file.absolutePath)
             val face = if (bitmap != null) {
-                FaceMatcher.check(context, bitmap, enrolledPhotoBitmap)
+                FaceMatcher.checkWithVector(context, bitmap, enrolledVector)
             } else FaceCheckResult.Error
             _state.value = PunchUiState.Captured(
                 selfieFile = file, lat = lat, lng = lng,
@@ -584,6 +584,23 @@ class AdminViewModel(private val repo: FirebaseRepo) : ViewModel() {
             runCatching { repo.saveEmployee(employee) }
             _message.value = "employee_saved"
             onDone()
+        }
+    }
+
+    /** Save an enrolled face template for one employee (admin-side
+     *  enrollment from the staff editor). Updates the list in place so the
+     *  form shows the new enrolled status without a reload. */
+    fun saveFaceVector(employee: Employee, vector: List<Float>, onDone: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            val ok = runCatching {
+                repo.saveFaceVector(employee.orgId, employee.uid, vector)
+            }.isSuccess
+            if (ok) {
+                _employees.value = _employees.value.map {
+                    if (it.uid == employee.uid) it.copy(faceVector = vector) else it
+                }
+            }
+            onDone(ok)
         }
     }
 

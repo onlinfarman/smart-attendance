@@ -23,7 +23,7 @@ sealed interface FaceCheckResult {
      *  on its own — the punch is saved with photo proof for admin review. */
     data class NotMatched(val score: Float) : FaceCheckResult
 
-    /** No enrolled profile photo exists yet: photo proof only, no comparison. */
+    /** No enrolled face template exists yet: photo proof only, no comparison. */
     data object NoEnrolledPhoto : FaceCheckResult
 
     /** ML Kit failed (e.g. model not downloaded yet). Fall back to photo proof. */
@@ -35,10 +35,11 @@ sealed interface FaceCheckResult {
  *
  * A simple, robust similarity heuristic: normalised pairwise distances between
  * face landmarks (eyes, nose, mouth, cheeks), compared with cosine similarity
- * against the same vector computed from the enrolled profile photo.
+ * against the same vector enrolled from the employee's face photo.
  * This is NOT a biometric-grade matcher — it is a sanity check. A low score
- * never blocks a punch; it only flags the punch for admin review. Face
- * templates are never uploaded anywhere: matching happens on-device only.
+ * never blocks a punch; it only flags the punch for admin review. Only the
+ * numeric template is stored (on the Employee record in Firestore) — never
+ * the photo itself; matching happens on-device only.
  */
 object FaceMatcher {
 
@@ -104,25 +105,34 @@ object FaceMatcher {
         return if (denom == 0f) 0f else (dot / denom).coerceIn(0f, 1f)
     }
 
-    /** Full check: selfie vs enrolled profile photo. */
-    suspend fun check(
+    /** Full check: selfie vs the enrolled face template (stored vector).
+     *  A low score never blocks a punch; it only flags it for admin review. */
+    suspend fun checkWithVector(
         context: Context,
         selfie: Bitmap,
-        enrolledPhoto: Bitmap?
+        enrolledVector: FloatArray?
     ): FaceCheckResult {
         val selfieVec = try {
             featureVector(context, selfie)
         } catch (_: Exception) {
             return FaceCheckResult.Error
         } ?: return FaceCheckResult.NoFace
-        if (enrolledPhoto == null) return FaceCheckResult.NoEnrolledPhoto
-        val enrolledVec = try {
-            featureVector(context, enrolledPhoto)
-        } catch (_: Exception) {
-            return FaceCheckResult.Error
-        } ?: return FaceCheckResult.NoEnrolledPhoto
-        val score = similarity(selfieVec, enrolledVec)
+        if (enrolledVector == null || enrolledVector.isEmpty()) {
+            return FaceCheckResult.NoEnrolledPhoto
+        }
+        val score = similarity(selfieVec, enrolledVector)
         return if (score >= MATCH_THRESHOLD) FaceCheckResult.Matched(score)
         else FaceCheckResult.NotMatched(score)
     }
+
+    /**
+     * Defensive conversion of a stored face vector to a FloatArray.
+     * Firestore numbers may come back as Double (or Long) depending on the
+     * read path, so convert through Number instead of assuming Float.
+     */
+    fun toFloatArray(values: List<*>): FloatArray =
+        FloatArray(values.size) { i -> (values[i] as? Number)?.toFloat() ?: 0f }
 }
+
+/** Store a freshly computed feature vector on an Employee record. */
+fun FloatArray.toFaceVector(): List<Float> = toList()

@@ -18,7 +18,6 @@ import com.smartattendance.app.domain.distanceMetres
 import com.smartattendance.app.domain.insideGeofence
 import com.smartattendance.app.domain.isLate
 import com.smartattendance.app.domain.minutesOfDay
-import com.smartattendance.app.ui.screens.loadEnrolledPhoto
 import com.smartattendance.app.util.LocationHelper
 import com.smartattendance.app.util.formatTime
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,7 +35,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 enum class AutoScanResultKind { IN, OUT, ALREADY_DONE, COOLDOWN, NOT_RECOGNIZED }
 
 sealed interface AutoScanUiState {
-    /** Loading staff photos and building the enrolled face cache. */
+    /** Loading enrolled face templates and building the face cache. */
     data object Loading : AutoScanUiState
 
     /** Getting the kiosk location for the geofence check. */
@@ -120,20 +119,18 @@ class AutoScanViewModel(
             todayIn.clear()
             todayOut.clear()
             lastPunchMs.clear()
-            // Build the enrolled face cache once: one feature vector per staff photo.
-            // Staff without a photo (or whose photo has no detectable face) simply
-            // cannot be auto-matched and must use manual check-in.
+            // Build the enrolled face cache once from the stored face
+            // templates (Employee.faceVector, enrolled via the admin staff
+            // editor or the employee's own Profile screen). No photo
+            // download: the vector is just numbers on the Employee record.
+            // Staff without an enrolled face simply cannot be auto-matched
+            // and must use manual check-in.
             val emps = runCatching { repo.loadEmployees(profile.orgId) }.getOrDefault(emptyList())
-                .filter { it.active && it.photoUrl.isNotBlank() }
-            val vectors = ArrayList<Pair<Employee, FloatArray>>()
-            for (emp in emps) {
-                val photo = loadEnrolledPhoto(emp.photoUrl)
-                if (photo != null) {
-                    val vec = runCatching { FaceMatcher.featureVector(context, photo) }.getOrNull()
-                    if (vec != null) vectors += emp to vec
-                }
+                .filter { it.active && it.faceVector.isNotEmpty() }
+            enrolled = emps.mapNotNull { emp ->
+                val vec = FaceMatcher.toFloatArray(emp.faceVector)
+                if (vec.isEmpty()) null else emp to vec
             }
-            enrolled = vectors
             // Today's punches for the whole org, in one call — drives the
             // IN/OUT decision and the cooldown, even across app restarts.
             runCatching { repo.loadTodayPunches(profile.orgId, LocalDate.now().toString()) }

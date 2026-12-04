@@ -66,7 +66,13 @@ service cloud.firestore {
 
       match /employees/{uid} {
         allow read: if inMyOrg(orgId);
-        allow create, update: if isAdmin(orgId);
+        allow create: if isAdmin(orgId);
+        // Admins may edit any staff record. An employee may update ONLY
+        // their own faceVector (self-enrollment from the Profile screen);
+        // every other field stays admin-only.
+        allow update: if isAdmin(orgId) ||
+          (request.auth.uid == uid &&
+           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['faceVector']));
         allow delete: if isAdmin(orgId) || request.auth.uid == uid;
       }
 
