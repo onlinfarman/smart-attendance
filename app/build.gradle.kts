@@ -48,9 +48,9 @@ android {
         signingConfig = signingConfigs.getByName("release")
       }
     }
-    debug {
-      applicationIdSuffix = ".debug"
-    }
+    // NOTE: no applicationIdSuffix ".debug" — the debug package must stay
+    // com.smartattendance.app so it matches google-services.json; a ".debug"
+    // suffix breaks the google-services plugin ("No matching client found").
   }
 
   compileOptions {
