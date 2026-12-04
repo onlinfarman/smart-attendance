@@ -13,10 +13,11 @@ roomCompiler = "2.7.0"
 googleDevtoolsKsp = "2.3.5"
 firebaseBom = "34.17.0"
 # NOTE: BoM 34.17.0 manages firebase-auth/firestore/storage but NOT the
-# -ktx artifacts, so the -ktx libs need explicit versions (same as base).
-firebaseAuthKtx = "24.2.0"
-firebaseFirestoreKtx = "26.5.0"
-firebaseStorageKtx = "22.0.1"
+# -ktx artifacts, and the -ktx artifacts are versioned INDEPENDENTLY of the
+# base libs (verified on Google Maven 2026-12-04), so pin their latest.
+firebaseAuthKtx = "23.2.1"
+firebaseFirestoreKtx = "25.1.4"
+firebaseStorageKtx = "21.0.2"
 googleServices = "4.5.0"
 playServicesLocation = "21.3.0"
 cameraCamera2 = "1.5.0"
