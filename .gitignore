@@ -15,7 +15,6 @@ my-upload-key.jks
 debug.keystore
 # Firebase config is added by the developer (see README.md). The CI build
 # fails fast with a clear message when it is missing for release builds.
-app/google-services.json
 # Local Gradle / IDE files
 build/
 app/build/
