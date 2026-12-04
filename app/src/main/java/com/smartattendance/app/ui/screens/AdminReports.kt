@@ -1,6 +1,8 @@
 package com.smartattendance.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -95,6 +98,18 @@ fun AdminReportsScreen(
             )
         }
 
+        SectionCard(title = stringResource(R.string.monthly_report)) {
+            val totalPresent = team.sumOf { it.summary.present }
+            val totalAbsent = team.sumOf { it.summary.absent }
+            val totalLeaves = team.sumOf { it.summary.leaves }
+            val totalOnDuty = team.sumOf { it.summary.onDuty }
+            val max = maxOf(totalPresent, totalAbsent, totalLeaves, totalOnDuty, 1)
+            MonthBar(stringResource(R.string.present), totalPresent, max, GreenPrimary)
+            MonthBar(stringResource(R.string.absent), totalAbsent, max, MaterialTheme.colorScheme.error)
+            MonthBar(stringResource(R.string.leaves), totalLeaves, max, OrangePrimary)
+            MonthBar(stringResource(R.string.on_duty), totalOnDuty, max, MaterialTheme.colorScheme.primary)
+        }
+
         SectionCard(title = stringResource(R.string.team_daily_report)) {
             if (team.isEmpty() && !loading) {
                 EmptyState(stringResource(R.string.no_data_month))
@@ -165,6 +180,37 @@ fun AdminReportsScreen(
         }
         exportMsg?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, color = GreenPrimary)
+        }
+    }
+}
+
+/** One horizontal bar of the monthly team chart. */
+@Composable
+private fun MonthBar(label: String, value: Int, max: Int, color: androidx.compose.ui.graphics.Color) {
+    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(label, style = MaterialTheme.typography.bodyMedium)
+            Text("$value", style = MaterialTheme.typography.bodyMedium)
+        }
+        Spacer(Modifier.height(4.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(12.dp)
+                .background(
+                    MaterialTheme.colorScheme.surfaceVariant,
+                    RoundedCornerShape(6.dp)
+                )
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(fraction = (value.toFloat() / max).coerceIn(0.05f, 1f))
+                    .height(12.dp)
+                    .background(color, RoundedCornerShape(6.dp))
+            )
         }
     }
 }
