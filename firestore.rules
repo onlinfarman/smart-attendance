@@ -53,6 +53,11 @@ service cloud.firestore {
 
     match /organizations/{orgId} {
       allow read: if inMyOrg(orgId);
+      // First-run bootstrap: the org document itself can only be created by
+      // a user whose own profile already says they are ADMIN of this org.
+      // createOrganisation() writes users/{uid} first, so this holds when
+      // the first admin registers; nobody else can create org documents.
+      allow create: if isAdmin(orgId);
 
       match /settings/{doc} {
         allow read: if inMyOrg(orgId);

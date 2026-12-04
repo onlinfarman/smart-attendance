@@ -84,8 +84,12 @@ class FirebaseRepo(context: Context) {
         db.collection("users").document(uid).get().await()
             .toObject(UserProfile::class.java)
 
-    /** First-run: create an organisation and make the signed-in user its admin. */
-    suspend fun createOrganisation(name: String): String {
+    /** First-run: create an organisation and make the signed-in user its admin.
+     *  The user's own profile document is written FIRST: the security rules
+     *  only let an ADMIN of an org write its settings/employees/shifts, and
+     *  that check reads users/{uid} — so the profile must exist before the
+     *  org documents are written. */
+    suspend fun createOrganisation(name: String, adminName: String = "Admin"): String {
         val uid = auth.currentUser?.uid ?: error("Not signed in")
         val orgId = db.collection("organizations").document().id
         val settings = OrgSettings(
@@ -93,15 +97,17 @@ class FirebaseRepo(context: Context) {
             name = name,
             createdAtMs = System.currentTimeMillis()
         )
-        db.collection("organizations").document(orgId).set(settings).await()
-        db.collection("organizations").document(orgId)
-            .collection("settings").document("config").set(settings).await()
+        // 1. Own profile first (allowed: a user writes their own users/{uid}).
         db.collection("users").document(uid).set(
             UserProfile(uid = uid, orgId = orgId, employeeId = "ADMIN-001", role = Role.ADMIN)
         ).await()
+        // 2. Now this user IS the org admin, so the rules allow the rest.
+        db.collection("organizations").document(orgId).set(settings).await()
+        db.collection("organizations").document(orgId)
+            .collection("settings").document("config").set(settings).await()
         val admin = Employee(
             uid = uid, orgId = orgId, employeeId = "ADMIN-001",
-            name = "Admin", email = currentEmail ?: "",
+            name = adminName, email = currentEmail ?: "",
             designation = "Administrator", role = Role.ADMIN,
             createdAtMs = System.currentTimeMillis()
         )
@@ -115,6 +121,21 @@ class FirebaseRepo(context: Context) {
         db.collection("organizations").document(orgId)
             .collection("shifts").document(shift.id).set(shift).await()
         return orgId
+    }
+
+    /** Brand-new Firebase project: create the Auth account first, then the
+     *  organisation — the new user becomes its admin. Signing up with
+     *  createUserWithEmailAndPassword signs the new user in automatically,
+     *  so createOrganisation() below sees them as the current user. */
+    suspend fun registerOrganisation(
+        orgName: String,
+        adminName: String,
+        email: String,
+        password: String
+    ): String {
+        val result = auth.createUserWithEmailAndPassword(email, password).await()
+        result.user ?: error("Could not create account")
+        return createOrganisation(orgName, adminName)
     }
 
     /** Create an employee Auth account WITHOUT signing the admin out

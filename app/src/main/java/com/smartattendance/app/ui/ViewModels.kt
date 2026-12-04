@@ -141,6 +141,27 @@ class SessionViewModel(
         }
     }
 
+    /** First-run registration: create the Auth account + organisation, then
+     *  refresh so the new admin lands on the admin dashboard. */
+    fun registerOrg(
+        orgName: String,
+        adminName: String,
+        email: String,
+        password: String,
+        onDone: (Boolean) -> Unit
+    ) {
+        viewModelScope.launch {
+            runCatching {
+                repo.registerOrganisation(orgName, adminName, email, password)
+                refresh()
+                onDone(true)
+            }.onFailure {
+                _error.value = it.message
+                onDone(false)
+            }
+        }
+    }
+
     fun setLanguage(lang: String) {
         if (lang == prefs.language) return
         prefs.language = lang

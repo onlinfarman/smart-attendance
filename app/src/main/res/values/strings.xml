@@ -26,6 +26,14 @@
     <string name="org_name_hint">e.g. Safi Pharmacy, IQRA Hostel</string>
     <string name="create_org">Create organisation</string>
     <string name="org_created">Organisation created. You are the admin now.</string>
+    <string name="register_title">Create organisation &amp; admin account</string>
+    <string name="register_subtitle">First time here? Create your organisation and admin account together.</string>
+    <string name="register_admin_name">Your name</string>
+    <string name="register_admin_name_hint">e.g. Farman Ullah</string>
+    <string name="register_confirm_password">Confirm password</string>
+    <string name="register_create_account">Create account</string>
+    <string name="register_back_to_sign_in">Back to sign in</string>
+    <string name="register_create_org_link">New here? Create an organisation</string>
     <string name="delete_account">Delete my account</string>
     <string name="delete_account_confirm">This permanently deletes your account and your attendance data. Are you sure?</string>
     <string name="delete">Delete</string>

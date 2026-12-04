@@ -26,6 +26,14 @@
     <string name="org_name_hint">Masalan Safi Pharmacy, IQRA Hostel</string>
     <string name="create_org">Organisation banayein</string>
     <string name="org_created">Organisation ban gayi. Ab aap admin hain.</string>
+    <string name="register_title">Organisation aur admin account banayein</string>
+    <string name="register_subtitle">Pehli dafa aaye hain? Apni organisation aur admin account aik saath banayein.</string>
+    <string name="register_admin_name">Aapka naam</string>
+    <string name="register_admin_name_hint">Masalan Farman Ullah</string>
+    <string name="register_confirm_password">Password dobara likhein</string>
+    <string name="register_create_account">Account banayein</string>
+    <string name="register_back_to_sign_in">Sign in par wapas jayein</string>
+    <string name="register_create_org_link">Naye hain? Organisation banayein</string>
     <string name="delete_account">Mera account delete karein</string>
     <string name="delete_account_confirm">Is se aapka account aur aapki attendance data hamesha ke liye delete ho jayega. Kya aap yaqeenan chahte hain?</string>
     <string name="delete">Delete</string>

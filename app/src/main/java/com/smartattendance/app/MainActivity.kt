@@ -78,6 +78,7 @@ import com.smartattendance.app.ui.screens.HomeScreen
 import com.smartattendance.app.ui.screens.LoginScreen
 import com.smartattendance.app.ui.screens.NotificationsScreen
 import com.smartattendance.app.ui.screens.OrgSetupScreen
+import com.smartattendance.app.ui.screens.RegisterScreen
 import com.smartattendance.app.ui.screens.ProfileScreen
 import com.smartattendance.app.ui.screens.PunchScreen
 import com.smartattendance.app.ui.screens.ReportScreen
@@ -150,7 +151,18 @@ class MainActivity : ComponentActivity() {
                     is SessionState.SignedOut -> {
                         NavHost(navController, startDestination = "login") {
                             composable("login") {
-                                LoginScreen(sessionVm) { sessionVm.refresh() }
+                                LoginScreen(
+                                    session = sessionVm,
+                                    onSignedIn = { sessionVm.refresh() },
+                                    onRegister = { navController.navigate("register") }
+                                )
+                            }
+                            composable("register") {
+                                RegisterScreen(
+                                    session = sessionVm,
+                                    onDone = { sessionVm.refresh() },
+                                    onBackToLogin = { navController.popBackStack() }
+                                )
                             }
                         }
                     }
