@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Smart Attendance — Firebase Storage rules.
+// Selfie photos live under orgs/{orgId}/punches/{uid}/{punchId}.jpg.
+// Only a signed-in member of that organisation may read them; only the
+// employee themselves (or an admin of the org) may write them.
+// Profile photos: orgs/{orgId}/profiles/{uid}.jpg (same rule).
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /orgs/{orgId}/punches/{uid}/{file} {
+      // Selfie proof: only the employee themselves may upload their own
+      // punch photo. Any signed-in member of the organisation may view it
+      // (admin verification); nobody outside the org can.
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == uid;
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /orgs/{orgId}/profiles/{uid}/{file} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == uid;
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+  }
+}

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Attendance</string>
+    <string name="app_tagline">Smart AI based facial recognition attendance app with location-based security</string>
+
+    <!-- Auth -->
+    <string name="login">Sign In</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="email_hint">you@company.com</string>
+    <string name="password_hint">Your password</string>
+    <string name="sign_in_failed">Sign in failed. Please check your email and password.</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="change_password">Change Password</string>
+    <string name="current_password">Current password</string>
+    <string name="new_password">New password</string>
+    <string name="confirm_new_password">Confirm new password</string>
+    <string name="password_changed">Password changed successfully</string>
+    <string name="password_mismatch">New passwords do not match</string>
+    <string name="password_too_short">Password must be at least 6 characters</string>
+    <string name="create_org_title">Create your organisation</string>
+    <string name="create_org_subtitle">First time here? Create an organisation and become its admin.</string>
+    <string name="org_name">Organisation name</string>
+    <string name="org_name_hint">e.g. Safi Pharmacy, IQRA Hostel</string>
+    <string name="create_org">Create organisation</string>
+    <string name="org_created">Organisation created. You are the admin now.</string>
+    <string name="delete_account">Delete my account</string>
+    <string name="delete_account_confirm">This permanently deletes your account and your attendance data. Are you sure?</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+
+    <!-- Home -->
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="check_in">Check In</string>
+    <string name="check_out">Check Out</string>
+    <string name="checked_in_at">Checked in at %1$s</string>
+    <string name="checked_out_at">Checked out at %1$s</string>
+    <string name="not_checked_in">Not checked in yet</string>
+    <string name="not_checked_out">Not checked out yet</string>
+    <string name="on_time">On Time</string>
+    <string name="late">Late</string>
+    <string name="shift_information">Shift Information</string>
+    <string name="ends_in">Ends in %1$dh %2$dm</string>
+    <string name="shift_ended">Shift ended</string>
+    <string name="upcoming_shift_details">Upcoming Shift Details</string>
+    <string name="weekly_off">Weekly off</string>
+    <string name="attendance_summary">Attendance Summary</string>
+    <string name="present">Present</string>
+    <string name="absent">Absent</string>
+    <string name="leaves">Leaves</string>
+    <string name="on_duty">On Duty</string>
+    <string name="overtime_this_month">Overtime this month</string>
+    <string name="overtime_today">Overtime today</string>
+    <string name="ot_hours">%1$s hrs OT</string>
+    <string name="ot_pay">OT pay: Rs. %1$s</string>
+    <string name="todays_activities">Today\'s Activities</string>
+    <string name="gps_verified">GPS Verified</string>
+    <string name="pending_sync">Pending sync — will upload when online</string>
+    <string name="synced">Synced</string>
+    <string name="offline">Offline</string>
+    <string name="online">Online</string>
+
+    <!-- Punch -->
+    <string name="take_selfie">Take your selfie</string>
+    <string name="selfie_hint">Look at the camera. Your face and location are recorded with the punch.</string>
+    <string name="capture">Capture</string>
+    <string name="retake">Retake</string>
+    <string name="confirm_punch">Confirm Punch</string>
+    <string name="getting_location">Getting your location…</string>
+    <string name="location_unavailable">Location unavailable. Please turn on GPS and try again.</string>
+    <string name="outside_geofence">You are outside the office area (%1$s away). Punch is not allowed here.</string>
+    <string name="inside_geofence">Inside office area (%1$s from office)</string>
+    <string name="no_face_detected">No face detected in the photo. Please retake the selfie.</string>
+    <string name="face_not_matched">Face does not match your profile photo. The punch is saved with photo proof for admin review.</string>
+    <string name="face_matched">Face verified</string>
+    <string name="punch_saved">Punch saved at %1$s</string>
+    <string name="punch_saved_offline">Saved offline — will sync when you are online</string>
+    <string name="already_checked_in">You have already checked in today</string>
+    <string name="already_checked_out">You have already checked out today</string>
+    <string name="check_in_first">Please check in first</string>
+    <string name="camera_permission_needed">Camera permission is needed to take the selfie proof.</string>
+    <string name="location_permission_needed">Location permission is needed to verify you are at the office.</string>
+    <string name="location_why">We use your location only at the moment you punch in or out, to prove you are at the workplace. Your location is never tracked in the background.</string>
+
+    <!-- Shifts -->
+    <string name="morning_shift">Morning Shift</string>
+    <string name="evening_shift">Evening Shift</string>
+    <string name="night_shift">Night Shift</string>
+    <string name="no_roster">No roster published for the coming days yet.</string>
+
+    <!-- Requests -->
+    <string name="leave_request">Leave Request</string>
+    <string name="visit_request">Visit Request</string>
+    <string name="requests">Requests</string>
+    <string name="new_request">New Request</string>
+    <string name="leave_type">Leave type</string>
+    <string name="annual">Annual</string>
+    <string name="sick">Sick</string>
+    <string name="casual">Casual</string>
+    <string name="from_date">From date</string>
+    <string name="to_date">To date</string>
+    <string name="reason">Reason</string>
+    <string name="purpose">Purpose</string>
+    <string name="place">Place</string>
+    <string name="visit_time">Visit time</string>
+    <string name="submit">Submit</string>
+    <string name="request_submitted">Request submitted</string>
+    <string name="pending">Pending</string>
+    <string name="approved">Approved</string>
+    <string name="rejected">Rejected</string>
+    <string name="leave_visit_status">Leave / Visit Status</string>
+    <string name="no_requests">No requests yet</string>
+    <string name="request_type">Request type</string>
+
+    <!-- Reports -->
+    <string name="attendance_report">Attendance Report</string>
+    <string name="reports">Reports</string>
+    <string name="export_pdf">Export PDF</string>
+    <string name="export_excel">Export Excel (CSV)</string>
+    <string name="export_done">Report saved to Downloads</string>
+    <string name="export_failed">Export failed</string>
+    <string name="total_hours">Total hours</string>
+    <string name="working_days">Working days</string>
+    <string name="no_data_month">No attendance data for this month yet.</string>
+
+    <!-- Profile -->
+    <string name="profile">Profile</string>
+    <string name="employee_id">Employee ID</string>
+    <string name="designation">Designation</string>
+    <string name="department">Department</string>
+    <string name="shift">Shift</string>
+    <string name="leave_balance">Leave balance</string>
+    <string name="days_left">%1$s days left</string>
+    <string name="language">Language</string>
+    <string name="english">English</string>
+    <string name="urdu">Urdu</string>
+    <string name="version">Version %1$s</string>
+
+    <!-- Admin -->
+    <string name="admin_dashboard">Admin Dashboard</string>
+    <string name="todays_overview">Today\'s Overview</string>
+    <string name="today_present">Today Present</string>
+    <string name="staff_list">Staff List</string>
+    <string name="see_all">See all</string>
+    <string name="pending_approvals">Pending Approvals</string>
+    <string name="monthly_report">Monthly Report</string>
+    <string name="approve">Approve</string>
+    <string name="reject">Reject</string>
+    <string name="add_employee">Add Employee</string>
+    <string name="full_name">Full name</string>
+    <string name="phone">Phone</string>
+    <string name="role">Role</string>
+    <string name="employee">Employee</string>
+    <string name="admin">Admin</string>
+    <string name="active">Active</string>
+    <string name="inactive">Inactive</string>
+    <string name="save">Save</string>
+    <string name="edit">Edit</string>
+    <string name="deactivate">Deactivate</string>
+    <string name="activate">Activate</string>
+    <string name="employee_saved">Employee saved</string>
+    <string name="employee_created_login">Employee created. Login: %1$s / temporary password sent to admin.</string>
+    <string name="manage_shifts">Manage Shifts</string>
+    <string name="shift_name">Shift name</string>
+    <string name="start_time">Start time</string>
+    <string name="end_time">End time</string>
+    <string name="weekly_off_day">Weekly off day</string>
+    <string name="office_location">Office Location</string>
+    <string name="set_office_location">Set office location (use my current location)</string>
+    <string name="geofence_radius">Geofence radius (metres)</string>
+    <string name="ot_rate">Overtime rate (Rs. per hour)</string>
+    <string name="grace_minutes">Late grace (minutes)</string>
+    <string name="settings_saved">Settings saved</string>
+    <string name="settings">Settings</string>
+    <string name="publish_roster">Publish Roster</string>
+    <string name="roster_published">Roster published for %1$s days</string>
+    <string name="seed_demo_data">Load demo staff (for testing)</string>
+    <string name="demo_data_loaded">Demo staff loaded. They are marked DEMO and can be deleted.</string>
+    <string name="demo">DEMO</string>
+    <string name="late_alert">%1$s is late today (checked in at %2$s)</string>
+    <string name="notifications">Notifications</string>
+    <string name="no_notifications">No notifications</string>
+    <string name="team_daily_report">Team Daily Report</string>
+    <string name="per_employee_report">Per-Employee Report</string>
+    <string name="all_staff">All staff</string>
+    <string name="checked_in">Checked in %1$s</string>
+    <string name="not_yet">Not yet</string>
+    <string name="on_leave">On Leave</string>
+
+    <!-- Common -->
+    <string name="home">Home</string>
+    <string name="shifts">Shifts</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="staff">Staff</string>
+    <string name="approvals">Approvals</string>
+    <string name="loading">Loading…</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_no_internet">No internet connection. Your punch is saved on this phone and will sync later.</string>
+    <string name="required_field">This field is required</string>
+    <string name="date_format">EEE, dd MMM yyyy</string>
+    <string name="privacy_policy">Privacy Policy</string>
+</resources>

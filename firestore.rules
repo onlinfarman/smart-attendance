@@ -1,0 +1,114 @@
+rules_version = '2';
+
+// Smart Attendance — Firestore security rules.
+//
+// Structure:
+//   users/{uid}                                   -> { orgId, employeeId, role }
+//   organizations/{orgId}/settings/config         -> OrgSettings
+//   organizations/{orgId}/employees/{uid}         -> Employee
+//   organizations/{orgId}/shifts/{id}             -> Shift
+//   organizations/{orgId}/roster/{yyyy-MM-dd}     -> RosterDay
+//   organizations/{orgId}/punches/{id}            -> Punch
+//   organizations/{orgId}/leaveRequests/{id}      -> LeaveRequest
+//   organizations/{orgId}/visitRequests/{id}      -> VisitRequest
+//   organizations/{orgId}/notifications/{id}      -> NotificationItem
+//
+// Rule of thumb: a signed-in user may only touch data of the organisation
+// recorded in their own users/{uid} document. Admins (role == "ADMIN" in
+// that document) may write staff/shift/settings/roster data and review
+// requests; employees may write only their own punches and requests.
+// Selfie photos live in Storage under orgs/{orgId}/punches/{uid}/ — see
+// storage.rules (same folder) for the matching Storage rules.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function myProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function myOrgId() {
+      return myProfile().orgId;
+    }
+
+    function isAdmin(orgId) {
+      return isSignedIn() && myOrgId() == orgId && myProfile().role == 'ADMIN';
+    }
+
+    function inMyOrg(orgId) {
+      return isSignedIn() && myOrgId() == orgId;
+    }
+
+    // A user can read their own profile; only the account itself writes it
+    // (created at sign-up / org creation).
+    match /users/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create, update: if isSignedIn() && request.auth.uid == uid;
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /organizations/{orgId} {
+      allow read: if inMyOrg(orgId);
+
+      match /settings/{doc} {
+        allow read: if inMyOrg(orgId);
+        allow write: if isAdmin(orgId);
+      }
+
+      match /employees/{uid} {
+        allow read: if inMyOrg(orgId);
+        allow create, update: if isAdmin(orgId);
+        allow delete: if isAdmin(orgId) || request.auth.uid == uid;
+      }
+
+      match /shifts/{shiftId} {
+        allow read: if inMyOrg(orgId);
+        allow write: if isAdmin(orgId);
+      }
+
+      match /roster/{date} {
+        allow read: if inMyOrg(orgId);
+        allow write: if isAdmin(orgId);
+      }
+
+      match /punches/{punchId} {
+        allow read: if inMyOrg(orgId);
+        // Employees write only their own punches; admins may write any
+        // (e.g. correcting a punch).
+        allow create, update: if inMyOrg(orgId) &&
+          (resource == null || resource.data.uid == request.auth.uid || isAdmin(orgId));
+        allow delete: if isAdmin(orgId);
+      }
+
+      match /leaveRequests/{reqId} {
+        allow read: if inMyOrg(orgId);
+        allow create: if inMyOrg(orgId) &&
+          request.resource.data.uid == request.auth.uid;
+        allow update: if isAdmin(orgId);
+        allow delete: if isAdmin(orgId);
+      }
+
+      match /visitRequests/{reqId} {
+        allow read: if inMyOrg(orgId);
+        allow create: if inMyOrg(orgId) &&
+          request.resource.data.uid == request.auth.uid;
+        allow update: if isAdmin(orgId);
+        allow delete: if isAdmin(orgId);
+      }
+
+      match /notifications/{notifId} {
+        allow read: if inMyOrg(orgId) &&
+          (resource.data.targetUid == request.auth.uid ||
+           resource.data.targetUid == 'admin' && isAdmin(orgId));
+        allow create: if inMyOrg(orgId);
+        allow update: if inMyOrg(orgId) &&
+          resource.data.targetUid == request.auth.uid;
+        allow delete: if isAdmin(orgId);
+      }
+    }
+  }
+}

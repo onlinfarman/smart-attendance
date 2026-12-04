@@ -1,0 +1,21 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+# Keystore is NEVER committed. CI restores it from GitHub secrets.
+*.jks
+*.keystore
+my-upload-key.jks
+debug.keystore
+# Firebase config is added by the developer (see README.md). The CI build
+# fails fast with a clear message when it is missing for release builds.
+app/google-services.json
+# Local Gradle / IDE files
+build/
+app/build/
