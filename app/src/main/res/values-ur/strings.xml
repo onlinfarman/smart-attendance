@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name">Smart Attendance</string>
     <string name="app_tagline">Location-based security ke saath smart AI facial recognition attendance app</string>
+    <string name="setup_needed_title">Setup abhi mukammal nahi hua</string>
+    <string name="setup_needed_message">Is app ka server setup abhi mukammal nahi hua. Apne admin se rabta karein — setup mukammal hote hi app chal jayegi.</string>
 
     <!-- Auth -->
     <string name="login">Sign In</string>

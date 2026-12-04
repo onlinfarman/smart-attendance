@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name">Smart Attendance</string>
     <string name="app_tagline">Smart AI based facial recognition attendance app with location-based security</string>
+    <string name="setup_needed_title">Setup not complete yet</string>
+    <string name="setup_needed_message">The server setup for this app is not finished yet. Please contact your admin — the app will work once the setup is complete.</string>
 
     <!-- Auth -->
     <string name="login">Sign In</string>
