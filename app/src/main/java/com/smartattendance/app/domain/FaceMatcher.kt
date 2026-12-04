@@ -67,8 +67,8 @@ object FaceMatcher {
                 val leftEye = point(FaceLandmark.LEFT_EYE) ?: return@withContext null
                 val rightEye = point(FaceLandmark.RIGHT_EYE) ?: return@withContext null
                 val nose = point(FaceLandmark.NOSE_BASE)
-                val leftMouth = point(FaceLandmark.LEFT_MOUTH)
-                val rightMouth = point(FaceLandmark.RIGHT_MOUTH)
+                val leftMouth = point(FaceLandmark.MOUTH_LEFT)
+                val rightMouth = point(FaceLandmark.MOUTH_RIGHT)
                 val leftCheek = point(FaceLandmark.LEFT_CHEEK)
                 val rightCheek = point(FaceLandmark.RIGHT_CHEEK)
                 val points = listOfNotNull(leftEye, rightEye, nose, leftMouth, rightMouth, leftCheek, rightCheek)

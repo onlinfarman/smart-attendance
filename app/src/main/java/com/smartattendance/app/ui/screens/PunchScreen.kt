@@ -309,7 +309,7 @@ private fun SelfieCapture(onCaptured: (File) -> Unit) {
         onClick = {
             val file = File(context.cacheDir, "selfie_${System.currentTimeMillis()}.jpg")
             val output = ImageCapture.OutputFileOptions.Builder(file).build()
-            imageCapture.takePhoto(
+            imageCapture.takePicture(
                 output,
                 ContextCompat.getMainExecutor(context),
                 object : ImageCapture.OnImageSavedCallback {
