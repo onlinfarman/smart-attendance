@@ -87,6 +87,20 @@
     <string name="location_permission_needed">Office mein hone ki tasdeeq ke liye location ki permission chahiye.</string>
     <string name="location_why">Hum aapki location sirf us waqt lete hain jab aap punch in ya out karte hain, taaki sabit ho ke aap workplace par hain. Aapki location background mein kabhi track nahi hoti.</string>
 
+    <!-- Auto face-scan kiosk -->
+    <string name="auto_scan">Auto Face Scan</string>
+    <string name="auto_scan_hint">Camera ke samne khare hon — aapki attendance khud ba khud lag jayegi.</string>
+    <string name="auto_scan_scanning">Scan ho raha hai… camera ki taraf dekhein</string>
+    <string name="auto_scan_loading_staff">Staff ki photos load ho rahi hain…</string>
+    <string name="auto_scan_stop">Scanning band karein</string>
+    <string name="auto_scan_marked_in">%1$s • Entry %2$s par lag gayi</string>
+    <string name="auto_scan_marked_out">%1$s • Exit %2$s par lag gaya</string>
+    <string name="auto_scan_already_done">%1$s • Aaj ki attendance pehle se lagi hui hai</string>
+    <string name="auto_scan_cooldown">%1$s • Abhi abhi punch hua hai — chand minute intezar karein</string>
+    <string name="auto_scan_not_recognized">Chehra pehchana nahi gaya — manual check-in istemal karein</string>
+    <string name="auto_scan_unknown_title">Auto-scan par ajnabi chehra</string>
+    <string name="auto_scan_unknown_body">Auto-scan kiosk par %1$s par ek ajnabi chehra dekha gaya.</string>
+
     <!-- Shifts -->
     <string name="morning_shift">Morning Shift</string>
     <string name="evening_shift">Evening Shift</string>

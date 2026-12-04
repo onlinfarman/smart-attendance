@@ -87,6 +87,20 @@
     <string name="location_permission_needed">Location permission is needed to verify you are at the office.</string>
     <string name="location_why">We use your location only at the moment you punch in or out, to prove you are at the workplace. Your location is never tracked in the background.</string>
 
+    <!-- Auto face-scan kiosk -->
+    <string name="auto_scan">Auto Face Scan</string>
+    <string name="auto_scan_hint">Stand in front of the camera — your attendance is marked automatically.</string>
+    <string name="auto_scan_scanning">Scanning… look at the camera</string>
+    <string name="auto_scan_loading_staff">Loading staff photos…</string>
+    <string name="auto_scan_stop">Stop scanning</string>
+    <string name="auto_scan_marked_in">%1$s • Entry marked at %2$s</string>
+    <string name="auto_scan_marked_out">%1$s • Exit marked at %2$s</string>
+    <string name="auto_scan_already_done">%1$s • Attendance already marked for today</string>
+    <string name="auto_scan_cooldown">%1$s • Punched just now — please wait a few minutes</string>
+    <string name="auto_scan_not_recognized">Face not recognized — please use manual check-in</string>
+    <string name="auto_scan_unknown_title">Unrecognized face at auto-scan</string>
+    <string name="auto_scan_unknown_body">An unrecognized face was seen at the auto-scan kiosk at %1$s.</string>
+
     <!-- Shifts -->
     <string name="morning_shift">Morning Shift</string>
     <string name="evening_shift">Evening Shift</string>

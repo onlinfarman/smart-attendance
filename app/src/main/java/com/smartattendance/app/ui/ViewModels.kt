@@ -646,6 +646,7 @@ class ViewModelFactory(
     fun session() = SessionViewModel(repo, prefs)
     fun home() = HomeViewModel(repo, sync)
     fun punch() = PunchViewModel(repo, sync)
+    fun autoScan() = AutoScanViewModel(repo, sync)
     fun requests() = RequestsViewModel(repo)
     fun report() = ReportViewModel(repo)
     fun admin() = AdminViewModel(repo)

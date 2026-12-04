@@ -59,6 +59,7 @@ import com.smartattendance.app.data.Role
 import com.smartattendance.app.data.SyncManager
 import com.smartattendance.app.data.local.AppDatabase
 import com.smartattendance.app.ui.AdminViewModel
+import com.smartattendance.app.ui.AutoScanViewModel
 import com.smartattendance.app.ui.HomeViewModel
 import com.smartattendance.app.ui.PunchViewModel
 import com.smartattendance.app.ui.ReportViewModel
@@ -71,6 +72,7 @@ import com.smartattendance.app.ui.screens.AdminDashboardScreen
 import com.smartattendance.app.ui.screens.AdminReportsScreen
 import com.smartattendance.app.ui.screens.AdminSettingsScreen
 import com.smartattendance.app.ui.screens.AdminStaffScreen
+import com.smartattendance.app.ui.screens.AutoScanScreen
 import com.smartattendance.app.ui.screens.EmployeeForm
 import com.smartattendance.app.ui.screens.HomeScreen
 import com.smartattendance.app.ui.screens.LoginScreen
@@ -125,6 +127,7 @@ class MainActivity : ComponentActivity() {
                 val sessionVm: SessionViewModel = activityViewModel { factory.session() }
                 val homeVm: HomeViewModel = activityViewModel { factory.home() }
                 val punchVm: PunchViewModel = activityViewModel { factory.punch() }
+                val autoScanVm: AutoScanViewModel = activityViewModel { factory.autoScan() }
                 val reqVm: RequestsViewModel = activityViewModel { factory.requests() }
                 val reportVm: ReportViewModel = activityViewModel { factory.report() }
                 val adminVm: AdminViewModel = activityViewModel { factory.admin() }
@@ -186,6 +189,7 @@ class MainActivity : ComponentActivity() {
                                         onPunch = { type ->
                                             navController.navigate("punch/${type.name}")
                                         },
+                                        onAutoScan = { navController.navigate("auto_scan") },
                                         onNotifications = { navController.navigate("notifications") }
                                     )
                                 }
@@ -206,6 +210,15 @@ class MainActivity : ComponentActivity() {
                                             navController.popBackStack()
                                         },
                                         onCancel = { navController.popBackStack() }
+                                    )
+                                }
+                                composable("auto_scan") {
+                                    AutoScanScreen(
+                                        autoScanVm = autoScanVm,
+                                        profile = s.profile,
+                                        settings = liveSettings,
+                                        shifts = s.shifts,
+                                        onDone = { navController.popBackStack() }
                                     )
                                 }
                                 composable("shifts") { ShiftsScreen(homeVm) }
@@ -232,7 +245,8 @@ class MainActivity : ComponentActivity() {
                                         settings = liveSettings,
                                         shifts = s.shifts,
                                         onStaff = { navController.navigate("admin_staff") },
-                                        onApprovals = { navController.navigate("admin_approvals") }
+                                        onApprovals = { navController.navigate("admin_approvals") },
+                                        onAutoScan = { navController.navigate("auto_scan") }
                                     )
                                 }
                                 composable("admin_staff") {
@@ -349,8 +363,9 @@ private fun AppBottomBar(navController: NavHostController, isAdmin: Boolean) {
     }
     val backStack by navController.currentBackStackEntryAsState()
     val current = backStack?.destination?.route
-    // No bottom bar on the punch screen (full-screen camera).
-    if (current?.startsWith("punch/") == true) return
+    // No bottom bar on the punch screen (full-screen camera) or the
+    // auto-scan kiosk (full-screen camera).
+    if (current?.startsWith("punch/") == true || current == "auto_scan") return
     NavigationBar {
         items.forEach { item ->
             NavigationBarItem(

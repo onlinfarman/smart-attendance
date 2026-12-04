@@ -42,7 +42,8 @@ sealed interface FaceCheckResult {
  */
 object FaceMatcher {
 
-    private const val MATCH_THRESHOLD = 0.82f
+    /** Minimum cosine similarity to count as a match. Shared with auto-scan. */
+    const val MATCH_THRESHOLD = 0.82f
 
     private fun detectorOptions() = FaceDetectorOptions.Builder()
         .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_FAST)

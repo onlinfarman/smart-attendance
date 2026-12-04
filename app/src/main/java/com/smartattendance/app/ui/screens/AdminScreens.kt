@@ -63,7 +63,8 @@ fun AdminDashboardScreen(
     settings: OrgSettings,
     shifts: List<Shift>,
     onStaff: () -> Unit,
-    onApprovals: () -> Unit
+    onApprovals: () -> Unit,
+    onAutoScan: () -> Unit
 ) {
     val overview by adminVm.overview.collectAsState()
     val pendingLeaves by adminVm.pendingLeaves.collectAsState()
@@ -82,6 +83,11 @@ fun AdminDashboardScreen(
             stringResource(R.string.admin_dashboard),
             style = MaterialTheme.typography.headlineMedium,
             color = GreenPrimary
+        )
+        // Auto face-scan kiosk: walk up to the camera, attendance is marked.
+        SecondaryButton(
+            text = stringResource(R.string.auto_scan),
+            onClick = onAutoScan
         )
         SectionCard(title = stringResource(R.string.todays_overview)) {
             Row(

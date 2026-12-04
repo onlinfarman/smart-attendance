@@ -45,6 +45,7 @@ import com.smartattendance.app.ui.HomeViewModel
 import com.smartattendance.app.ui.components.EmptyState
 import com.smartattendance.app.ui.components.LabelValue
 import com.smartattendance.app.ui.components.PunchButton
+import com.smartattendance.app.ui.components.SecondaryButton
 import com.smartattendance.app.ui.components.SectionCard
 import com.smartattendance.app.ui.components.StatBox
 import com.smartattendance.app.ui.theme.GreenPrimary
@@ -64,6 +65,7 @@ fun HomeScreen(
     settings: OrgSettings,
     shifts: List<Shift>,
     onPunch: (PunchType) -> Unit,
+    onAutoScan: () -> Unit,
     onNotifications: () -> Unit
 ) {
     val data by homeVm.data.collectAsState()
@@ -156,6 +158,12 @@ fun HomeScreen(
                 modifier = Modifier.weight(1f)
             )
         }
+
+        // Auto face-scan kiosk: walk up to the camera, attendance is marked.
+        SecondaryButton(
+            text = stringResource(R.string.auto_scan),
+            onClick = onAutoScan
+        )
 
         // Shift Information.
         if (shift != null) {
